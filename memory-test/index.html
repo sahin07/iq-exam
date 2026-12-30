@@ -3,12 +3,17 @@
 <head>
 <meta charset="utf-8">
 <script>
+/* visit counting: nothing is loaded from Google Tag Manager until the visitor presses Accept */
+window.iqexamCount=function(){
+  if(window.dataLayer)return;
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
+  window.gtag=function(){dataLayer.push(arguments);};
   gtag('js', new Date());
   dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-MG2P35PN';document.head.appendChild(s);
+};
+try{if(localStorage.getItem('iqexam-cookies')==='yes')iqexamCount()}catch(e){}
 </script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MG2P35PN"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Memory Test Online: Free Game With 3 Levels</title>
 <meta name="description" content="Take a free memory test online. Watch the squares light up, then repeat the order. Three levels, a backwards round and tips that help.">
@@ -404,7 +409,7 @@ footer .logo b{background:var(--k);color:#fff}footer .fine{border-top:4px solid 
 </style>
 <footer id="iqexam-footer" class="iqexam-footer band blue">
   <div class="in"><div><a class="logo" href="/" aria-label="IQ Exam Online, home"><b>IQ</b>exam</a><p style="margin-top:22px">Free puzzles for curious heads.</p></div>
-  <nav id="iqexam-footer-menu" class="iqexam-menu" aria-label="Footer"><a href="/iq-games/">Play the levels</a><a href="/iq-test-brain-games/">IQ test brain games</a><a href="/iq-test-for-kids/">IQ test for kids</a><a href="/iq-test-questions/">IQ test questions</a><a href="#choose">Choose a test</a><a href="/#tests">All tests</a><a href="/#types">Question types</a><a href="/#how">How it works</a><a href="/blog/">Guides</a><a href="/#faq">Questions</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></nav></div>
+  <nav id="iqexam-footer-menu" class="iqexam-menu" aria-label="Footer"><a href="/iq-games/">Play the levels</a><a href="/iq-test-brain-games/">IQ test brain games</a><a href="/iq-test-for-kids/">IQ test for kids</a><a href="/iq-test-questions/">IQ test questions</a><a href="#choose">Choose a test</a><a href="/#tests">All tests</a><a href="/#types">Question types</a><a href="/#how">How it works</a><a href="/blog/">Guides</a><a href="/#faq">Questions</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><button type="button" class="iqexam-cookie-link">Cookie settings</button></nav></div>
   <p class="fine">For practice and fun. Not a medical or psychological assessment, and not linked to Mensa or any other testing body.</p>
 </footer>
 <script>window.START='memory-test'</script>
@@ -1172,6 +1177,36 @@ const start=d=>{load(d);route()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>st);
 hot?.ready?hot.ready(start):start(hot?.data);
 }
+</script>
+<style>
+#iqexam-cookies{position:fixed;z-index:60;left:16px;bottom:16px;width:min(480px,calc(100vw - 32px));border:var(--line);background:#fff;color:var(--k);display:grid;grid-template-columns:96px minmax(0,1fr)}#iqexam-cookies[hidden]{display:none}
+#iqexam-cookies .ca{border-right:var(--line);background:var(--b);overflow:hidden;display:grid;align-items:end}#iqexam-cookies .ca svg{width:100%;display:block}#iqexam-cookies .ct{padding:14px 16px}#iqexam-cookies strong{display:block;font:900 18px/1.2 Unbounded,"Arial Black",sans-serif;margin-bottom:6px}#iqexam-cookies p{font-size:15px;line-height:1.45;margin:0 0 12px}#iqexam-cookies p a{color:inherit;font-weight:700}
+#iqexam-cookies .cb{display:grid;grid-template-columns:1fr 1fr;gap:10px}#iqexam-cookies .cb button{min-height:46px;border:4px solid var(--k);font:900 15px/1.2 "Zen Kaku Gothic New",Arial,sans-serif;cursor:pointer;padding:6px 8px;color:var(--k);background:#fff}#iqexam-cookies .cb button:hover{background:var(--b)}#iqexam-cookies button:focus-visible{outline:4px solid var(--deep,#00753a);outline-offset:3px}
+.iqexam-cookie-link{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}.iqexam-cookie-link:hover{text-decoration:underline}
+@media(max-width:560px){#iqexam-cookies{left:10px;bottom:10px;width:calc(100vw - 20px);grid-template-columns:minmax(0,1fr)}#iqexam-cookies .ca{display:none}#iqexam-cookies .ct{padding:12px}#iqexam-cookies p{font-size:14px;margin-bottom:10px}}
+</style>
+<div id="iqexam-cookies" role="region" aria-label="Cookie choice" hidden><div class="ca"><svg class="ch" style="--d:-5.6s" viewBox="0 0 240 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#0b0b12" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M22 268c4-40 44-48 80-56l18 18 18-18c36 8 76 16 80 56Z" fill="#17c065"/><path d="M100 192h40v30h-40Z" fill="#0b0b12"/><g class="bob"><path d="M120 44V20"/><circle class="beep" cx="120" cy="16" r="10" fill="#17c065"/><rect x="30" y="92" width="22" height="54" fill="#17c065"/><rect x="188" y="92" width="22" height="54" fill="#17c065"/><rect x="50" y="44" width="140" height="156" rx="26" fill="#fff"/><rect x="66" y="76" width="108" height="58" rx="16" fill="#0b0b12"/><path class="eye" d="M82 112q12-20 24 0M134 112q12-20 24 0" fill="none" stroke="#fff" stroke-width="8"/><path class="talk" d="M88 156h64v22H88ZM104 156v22M120 156v22M136 156v22" fill="#fff" stroke-width="5"/><path d="M70 60h26" stroke="#17c065"/></g></g></svg></div><div class="ct"><strong>Can we count your visit?</strong><p>We'd like to use Google Analytics, which saves cookies in your browser. The puzzles work the same if you say no. <a href="/privacy/">Read more</a></p><div class="cb"><button type="button" id="iqexam-cookies-no">No thanks</button><button type="button" id="iqexam-cookies-yes">Accept</button></div></div></div>
+<script>
+(function(){
+  var KEY='iqexam-cookies',box=document.getElementById('iqexam-cookies'),pick=null;
+  try{pick=localStorage.getItem(KEY)}catch(e){}
+  function room(){document.body.style.paddingBottom=box.hidden?'':(box.offsetHeight+24)+'px'}
+  function show(on){box.hidden=!on;room()}
+  function choose(v){
+    var before=!!window.dataLayer;
+    try{localStorage.setItem(KEY,v)}catch(e){}
+    show(false);
+    if(v==='yes'){iqexamCount();return}
+    /* said no: remove any Analytics cookies and stop a tag that is already running */
+    document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n.indexOf('_ga')===0)['',';domain='+location.hostname,';domain=.'+location.hostname.replace(/^www\./,'')].forEach(function(d){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+d})});
+    if(before)location.reload();
+  }
+  document.getElementById('iqexam-cookies-yes').onclick=function(){choose('yes')};
+  document.getElementById('iqexam-cookies-no').onclick=function(){choose('no')};
+  document.addEventListener('click',function(e){if(e.target.closest('.iqexam-cookie-link')){show(true);document.getElementById('iqexam-cookies-no').focus()}});
+  addEventListener('resize',room);
+  if(pick!=='yes'&&pick!=='no')show(true);
+})();
 </script>
 </body>
 </html>
